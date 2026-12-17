@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+creator.yaml
+scripts/measure_face
+scripts/segment_person
+.DS_Store

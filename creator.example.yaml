@@ -1,0 +1,70 @@
+# Creator Kit Configuration
+# Copy to `creator.yaml` and customize for your niche, voice, and machine.
+
+creator:
+  name: "Your Name"
+  handle: "@yourhandle"
+  cohort_label: "My Creator Niche"
+  audience: "curious everyday viewers interested in practical breakdowns and honest stories"
+  voice_rules:
+    - "Plainspoken, conversational, zero hype or guru tone"
+    - "Lead with concrete numbers, real observations, or a sharp tension"
+  banned_words:
+    - "AI-powered"
+    - "unlock"
+    - "elevate"
+    - "level up"
+    - "game-changing"
+    - "secret hack"
+  remix_context: "Rewrite the hook for a practical builder/creator sharing real experiments, numbers, and behind-the-scenes lessons."
+
+cohort:
+  # Default archetype buckets used when seeding or grouping creators
+  archetypes:
+    storytime_commentary: "Relatable storytimes, observations, contrarian takes"
+    curiosity_explainer: "How-things-work, weird details, visual breakdowns"
+    tactical_playbook: "Step-by-step workflows, experiments, real numbers"
+    operator_log: "Behind-the-scenes building, tradeoffs, honest postmortems"
+  # Starter TikTok handles to seed when running `ckit init --seed-from-config`
+  # Format: handle or "handle:archetype"
+  starter_handles:
+    - "kallaway.marketing:tactical_playbook"
+    - "gregisenberg:operator_log"
+    - "inspiredmediaco:tactical_playbook"
+
+artifacts:
+  # Local folders/files scanned to ground your daily 5-10 prompt cards in real work
+  notes_dirs:
+    - "~/Documents/notes"
+  projects_dir: "~/Projects"
+  objectives_file: ""
+  priority_docs: []
+
+cards:
+  daily_count: 5
+  max_breakouts: 5
+  accent_color: "#2563EB"
+  daily_title: "Daily Talking-Head Prompts"
+  breakout_title: "2σ Viral Hook Breakouts"
+
+delivery:
+  # Options: local | imessage | slack | telegram
+  mode: "local"
+  imessage_to: ""           # Phone number (+1...) or Apple ID email for macOS Messages
+  slack_webhook_env: "CKIT_SLACK_WEBHOOK"
+  telegram_token_env: "CKIT_TELEGRAM_TOKEN"
+  telegram_chat_id: ""
+
+llm:
+  # Options: auto | claude | agy | anthropic_api | gemini_api | none
+  # 'auto' checks: claude CLI -> agy CLI -> ANTHROPIC_API_KEY -> GEMINI_API_KEY
+  backend: "auto"
+  model: "sonnet"
+  effort: "medium"
+
+editing:
+  # Your 3 go-to mood styles (pick from A, B, C, D)
+  favorite_styles: ["A", "B", "C"]
+  whisper_model: "mlx-community/whisper-base.en-mlx"
+  max_pause: 0.75
+  neutral_wb: false

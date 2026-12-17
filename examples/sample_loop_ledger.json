@@ -1,0 +1,87 @@
+{
+  "title": "Why Restaurant Ice Machines Taste Different",
+  "spine_id": "S",
+  "rows": [
+    {
+      "line_num": 1,
+      "text": "The ice in a $2 fast-food soda costs more to engineer than the soda itself.",
+      "tells": "Fast-food ice is heavily engineered compared to the drink.",
+      "closes": "none",
+      "opens": ["S", "L1"],
+      "loop_type": "contradiction",
+      "viewer_question": "Wait, how can frozen water be harder to engineer than soda? (S: Why does it taste/work differently?)"
+    },
+    {
+      "line_num": 2,
+      "text": "Because restaurant chains discovered that ice shape changes how fast sugar hits your tongue.",
+      "tells": "Ice geometry alters perceived sweetness and carbonation.",
+      "closes": ["L1"],
+      "opens": ["L2", "G"],
+      "loop_type": "gap",
+      "viewer_question": "How does the shape of ice change flavor, and what does the wrong shape cost? (G)"
+    },
+    {
+      "line_num": 3,
+      "text": "Clear solid cubes melt slow, which keeps your drink flat and watery on top.",
+      "tells": "Solid cubes melt slowly and let syrup settle.",
+      "closes": ["L2"],
+      "opens": ["L3"],
+      "loop_type": "curiosity",
+      "viewer_question": "So what shape actually fixes that?"
+    },
+    {
+      "line_num": 4,
+      "text": "Chewable nugget ice traps micro-pockets of air inside compressed ice flakes.",
+      "tells": "Nugget ice is compressed flake ice full of air pockets.",
+      "closes": ["L3"],
+      "opens": ["L4"],
+      "loop_type": "gap",
+      "viewer_question": "What do those air pockets do when soda hits them?"
+    },
+    {
+      "line_num": 5,
+      "text": "Those air pockets act like tiny sponges that soak up flavored syrup while keeping carbonation trapped.",
+      "tells": "Flake pockets absorb syrup and preserve fizz.",
+      "closes": ["L4"],
+      "opens": ["L5"],
+      "loop_type": "stakes",
+      "viewer_question": "Wait, if nugget ice is so good, why doesn't every coffee shop use it?"
+    },
+    {
+      "line_num": 6,
+      "text": "The catch is those porous nuggets melt 40% faster, which ruins iced espresso in three minutes.",
+      "tells": "Nugget ice melts faster and waters down espresso.",
+      "closes": ["L5"],
+      "opens": ["L6"],
+      "loop_type": "contradiction",
+      "viewer_question": "Then what do top coffee bars do instead?"
+    },
+    {
+      "line_num": 7,
+      "text": "That is why drive-thrus use crescent cubes: curved edges force liquid around the cube without splashing your cup.",
+      "tells": "Crescent ice minimizes splash during high-speed fountain fills.",
+      "closes": ["L6", "S"],
+      "opens": ["L7"],
+      "loop_type": "callback",
+      "viewer_question": "Wait, is there a hidden downside to the machine itself?"
+    },
+    {
+      "line_num": 8,
+      "text": "And the part nobody tells you? Every extra surface area in nugget ice makes the machine twice as likely to grow mold if skipped once a week.",
+      "tells": "Porous nugget ice makers require stricter weekly cleaning.",
+      "closes": ["L7", "G"],
+      "opens": [],
+      "loop_type": "stakes",
+      "viewer_question": "Closes the hidden-cost gap right before the CTA."
+    },
+    {
+      "line_num": 9,
+      "text": "Send this to the friend who orders a large cup of Sonic ice on its own.",
+      "tells": "Share CTA.",
+      "closes": [],
+      "opens": [],
+      "is_cta": true,
+      "viewer_question": ""
+    }
+  ]
+}
