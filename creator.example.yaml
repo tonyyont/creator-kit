@@ -55,6 +55,12 @@ delivery:
   telegram_token_env: "CKIT_TELEGRAM_TOKEN"
   telegram_chat_id: ""
 
+hookset:
+  url: ""                  # e.g. https://hookset-green.vercel.app
+  cohort: "builder"        # "builder" or "broad"
+  token_env: "HOOKSET_INGEST_TOKEN"
+  web_only: false
+
 llm:
   # Options: auto | claude | agy | anthropic_api | gemini_api | none
   # 'auto' checks: claude CLI -> agy CLI -> ANTHROPIC_API_KEY -> GEMINI_API_KEY

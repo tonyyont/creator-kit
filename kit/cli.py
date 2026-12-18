@@ -12,7 +12,9 @@ from kit import (
     cards,
     config,
     daily,
+    enrich,
     experiments,
+    hookset_sync,
     library,
     loop_ledger,
     pipeline_backfill,
@@ -89,6 +91,15 @@ def main(argv: list[str] | None = None) -> int:
     p_cards.add_argument("--send", action="store_true")
     p_cards.add_argument("--mode", default="", help="Override delivery.mode (local|imessage|slack|telegram)")
     p_cards.add_argument("--to", default="", help="Override recipient phone/email/chat_id")
+
+    p_sync = sub.add_parser("sync", help="Push rendered cards to Hookset web briefing app")
+    p_sync.add_argument("--deck", choices=["all", "breakouts", "daily"], default="all")
+    p_sync.add_argument("--date", default="")
+
+    p_enrich = sub.add_parser("enrich", help="Drain pending Hookset creators, prune muted handles, refresh outliers")
+    p_enrich.add_argument("--tracked-only", action="store_true", help="Only fetch pending tracked creators from Hookset")
+    p_enrich.add_argument("--backfill-n", type=int, default=60)
+    p_enrich.add_argument("--workers", type=int, default=3)
 
     p_vis = sub.add_parser("visualize", help="Build interactive Glass-Box Pipeline Explorer HTML")
     p_vis.add_argument("--db", type=Path, default=None)
@@ -206,6 +217,15 @@ def main(argv: list[str] | None = None) -> int:
             send=args.send,
             delivery_mode=args.mode,
             to=args.to,
+        ), indent=2))
+    elif args.cmd == "sync":
+        print(json.dumps(hookset_sync.push_deck(con, date_str=args.date, deck=args.deck), indent=2))
+    elif args.cmd == "enrich":
+        print(json.dumps(enrich.run_enrich(
+            con,
+            tracked_only=args.tracked_only,
+            backfill_n=args.backfill_n,
+            workers=args.workers,
         ), indent=2))
     elif args.cmd == "log-result":
         eid = experiments.log_result(

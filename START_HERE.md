@@ -48,6 +48,10 @@ cp creator.example.yaml creator.yaml
 ./bin/ckit daily --count 5 --note "what I worked on today"
 ./bin/ckit cards --deck all --max-breakouts 5
 
+# Optional: sync cards & taste profile with Hookset (see UPGRADE_HOOKSET.md)
+./bin/ckit enrich --tracked-only --backfill-n 60
+./bin/ckit sync --deck all --date "$(date +%Y-%m-%d)"
+
 # Open the interactive Glass-Box Pipeline Visualizer (Creators -> Videos -> 2σ Outliers -> Formats -> Cards)
 ./bin/ckit visualize
 open data/pipeline_explorer.html
@@ -72,3 +76,9 @@ Pick the 3 styles that match your natural shooting moods (and keep the 4th in re
 - **Style B (`Handheld Flip-to-Proof`):** Raw selfie open (`27%` eye-line, no top pill) cutting to a full-bleed bright proof screen/screenshot at `25%–65%` runtime, bold stroked captions. Best for fast stories, receipts, and myth-busting.
 - **Style C (`Minimal Walk / Hot Take`):** Wide shoulders (`40.5%` eye-line, `21.5%` face height), black hook pill, optional left/right corner proof thumbnails, understated lowercase captions. Best for outdoor walks and contrarian takes.
 - **Style D (`Split-Canvas Diagram`):** Clean `#F5F6F8` top UI/diagram canvas with Apple Vision segmented foreground parallax arch (`67.2%` eye-line, `16.2%` face height). Best for deep system/how-it-works breakdowns.
+
+---
+
+## Optional: Connect Hookset (Two-Way Taste Sync)
+
+Already running `creator-kit` and want a mobile-friendly web inbox to save/kill hooks, mute creators, and queue new accounts? Follow the 3-step guide in [UPGRADE_HOOKSET.md](./UPGRADE_HOOKSET.md). Set `HOOKSET_WEB_ONLY=1` when running `scripts/run_morning_cards.sh` to skip `--send` on `ckit cards` and push straight to Hookset.

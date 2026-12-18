@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-from kit import artifacts, config, llm
+from kit import artifacts, config, hookset_sync, llm
 
 DAILY_DIR = config.DATA_DIR / "daily"
 
@@ -31,12 +31,44 @@ def _recent_prompt_history(con, days: int = 5) -> list[str]:
     return [f"{r['format_slug']}: {r['hook_text']}" for r in rows]
 
 
+def _format_taste_exemplars(profile: dict[str, Any] | None) -> str:
+    if not profile:
+        return ""
+    liked = [
+        {
+            "category": x.get("hook_category") or "",
+            "style": x.get("style") or "",
+            "headline": str(x.get("headline") or "")[:140],
+        }
+        for x in (profile.get("liked_templates") or [])[:6]
+        if x.get("headline")
+    ]
+    killed = [
+        {
+            "category": x.get("hook_category") or "",
+            "reason": x.get("kill_reason") or "",
+            "headline": str(x.get("headline") or "")[:140],
+        }
+        for x in (profile.get("killed_examples") or [])[:6]
+        if x.get("headline")
+    ]
+    if not liked and not killed:
+        return ""
+    lines = ["\nAudience Taste Signal (from Hookset feedback):"]
+    if liked:
+        lines.append(f"- Prefer hook energy/patterns like these SAVED/FILMED examples: {json.dumps(liked)}")
+    if killed:
+        lines.append(f"- Avoid patterns/angles like these KILLED examples: {json.dumps(killed)}")
+    return "\n".join(lines) + "\n"
+
+
 def _generate_via_llm(
     today: str,
     count: int,
     formats: list[dict[str, Any]],
     arts: list[dict[str, str]],
     recent_hooks: list[str],
+    taste_profile: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], str]:
     fmt_summary = [
         {
@@ -51,6 +83,7 @@ def _generate_via_llm(
     ]
     voice_str = "; ".join(config.VOICE_RULES) or "Conversational, concrete, zero hype."
     banned_str = ", ".join(config.BANNED_WORDS) or "none"
+    taste_block = _format_taste_exemplars(taste_profile)
 
     prompt = (
         "Output ONLY a raw RFC-8259 JSON array starting with '[' and ending with ']'. No markdown fences.\n"
@@ -62,7 +95,8 @@ def _generate_via_llm(
         "Ground each prompt in a real observation, number, experiment, or project detail from the artifacts. Avoid repeating recent hooks.\n\n"
         f"Recent hooks to avoid repeating:\n{json.dumps(recent_hooks[:12])}\n\n"
         f"Validated Format Blueprints:\n{json.dumps(fmt_summary)}\n\n"
-        f"Local Real Artifacts:\n{json.dumps(arts)}\n\n"
+        f"Local Real Artifacts:\n{json.dumps(arts)}\n"
+        f"{taste_block}\n"
         f"Return ONLY a JSON array of {count} objects with exact keys:\n"
         f"- rank (1..{count})\n"
         "- format_slug (must match one of the blueprint slugs)\n"
@@ -109,9 +143,10 @@ def generate_daily_prompts(con, *, date_str: str = "", extra_note: str = "", cou
     formats = _load_library_formats()
     arts = artifacts.harvest_real_artifacts(extra_note=extra_note)
     recent_hooks = _recent_prompt_history(con)
+    taste_profile = hookset_sync.fetch_taste_profile()
 
     try:
-        cards, backend = _generate_via_llm(today, n_cards, formats, arts, recent_hooks)
+        cards, backend = _generate_via_llm(today, n_cards, formats, arts, recent_hooks, taste_profile=taste_profile)
     except Exception as exc:
         print(f"  [daily fallback] {exc}", flush=True)
         backend = "deterministic-fallback"

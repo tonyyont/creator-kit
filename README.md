@@ -53,6 +53,10 @@ cp creator.example.yaml creator.yaml
 ./bin/ckit daily --count 5 --note "what I tested today"
 ./bin/ckit cards --deck all --max-breakouts 5
 
+# Optional: two-way sync with Hookset web briefing app (see UPGRADE_HOOKSET.md)
+./bin/ckit enrich --tracked-only --backfill-n 60
+./bin/ckit sync --deck all --date "$(date +%Y-%m-%d)"
+
 # Inspect full provenance funnel in browser
 ./bin/ckit visualize
 open data/pipeline_explorer.html
@@ -64,4 +68,4 @@ open data/pipeline_explorer.html
 ./bin/ckit cut --aroll /path/to/raw.MP4 --style A --hook "How I fixed X in 20 minutes" --proof1 /path/to/screenshot.png
 ```
 
-See [START_HERE.md](./START_HERE.md) for full details on the 3 mood styles and configuration options.
+See [START_HERE.md](./START_HERE.md) for full details on the 3 mood styles and configuration options, and [UPGRADE_HOOKSET.md](./UPGRADE_HOOKSET.md) for optional two-way Hookset sync.

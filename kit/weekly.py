@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from kit import config, llm, outliers, teardown
+from kit import config, hookset_sync, llm, outliers, teardown
 from kit.collectors import tiktok as tt_collector
 
 WEEKLY_DIR = config.DATA_DIR / "weekly"
@@ -263,9 +263,29 @@ def run_weekly_monitor(
     workers: int = 3,
 ) -> dict[str, Any]:
     today = date_str or dt.date.today().isoformat()
+    taste_profile = hookset_sync.fetch_taste_profile()
+    muted_handles: set[str] = set()
+    killed_post_ids: set[str] = set()
+    if taste_profile:
+        muted_handles = {
+            str(h).strip().lstrip("@").lower()
+            for h in (taste_profile.get("muted_handles") or [])
+            if str(h).strip()
+        }
+        killed_post_ids = {
+            str(pid).strip()
+            for pid in (taste_profile.get("killed_post_ids") or [])
+            if str(pid).strip()
+        }
+
     active_rows = con.execute(
         "SELECT handle, category_tag, followers FROM creators WHERE platform='tiktok' AND status='active' ORDER BY COALESCE(followers, 0) DESC"
     ).fetchall()
+    if muted_handles:
+        active_rows = [
+            r for r in active_rows
+            if str(r["handle"]).strip().lstrip("@").lower() not in muted_handles
+        ]
     default_arch = next(iter(config.ARCHETYPES.keys()), "storytime_commentary")
     targets = [(r["handle"], r["category_tag"] or default_arch) for r in active_rows]
 
@@ -287,6 +307,16 @@ def run_weekly_monitor(
     candidates, eff_days = _collect_candidates(
         con, active_rows, lookback_days, target_pool=max(top_n * 3, 50), require_2sigma=require_2sigma
     )
+    if muted_handles or killed_post_ids:
+        before_n = len(candidates)
+        candidates = [
+            c for c in candidates
+            if str(c.get("handle") or "").strip().lstrip("@").lower() not in muted_handles
+            and str(c.get("post_id") or "").strip() not in killed_post_ids
+        ]
+        dropped = before_n - len(candidates)
+        if dropped > 0:
+            print(f"[weekly] Taste profile excluded {dropped} muted/killed candidate(s).", flush=True)
     tx_cache = _load_tx_cache()
 
     out_dir = WEEKLY_DIR / today

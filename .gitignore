@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 data/
 creator.yaml
+.hookset.env
 scripts/measure_face
 scripts/segment_person
 .DS_Store

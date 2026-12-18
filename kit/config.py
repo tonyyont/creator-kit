@@ -48,6 +48,7 @@ COHORT_CFG = SETTINGS.get("cohort", {})
 ARTIFACTS_CFG = SETTINGS.get("artifacts", {})
 CARDS_CFG = SETTINGS.get("cards", {})
 DELIVERY_CFG = SETTINGS.get("delivery", {})
+HOOKSET_CFG = SETTINGS.get("hookset", {})
 LLM_CFG = SETTINGS.get("llm", {})
 EDITING_CFG = SETTINGS.get("editing", {})
 

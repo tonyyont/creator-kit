@@ -20,7 +20,11 @@ CARDS_ROOT = config.DATA_DIR / "cards"
 
 
 def _extract_post_id(url: str) -> str:
-    m = re.search(r"/video/(\d+)", url or "")
+    raw = url or ""
+    m = re.search(r"/video/(\d+)", raw)
+    if m:
+        return m.group(1)
+    m = re.search(r"/(?:reel|p)/([A-Za-z0-9_-]+)", raw)
     return m.group(1) if m else ""
 
 
